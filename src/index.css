@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pq-forest-deep: #081410;
+    --pq-forest-dark: #0d241c;
+    --pq-forest-mid: #15382b;
+    --pq-forest-moss: #1e4d3b;
+    --pq-wood-dark: #241710;
+    --pq-wood-mid: #3a261a;
+    --pq-wood-light: #593c29;
+    --pq-gold-bright: #f5d37a;
+    --pq-gold-warm: #d4a843;
+    --pq-gold-deep: #8b651d;
+    --pq-cream-bright: #fdf7e7;
+    --pq-cream: #f5ecd7;
+    --pq-cream-muted: #cbbba0;
+    --pq-turquoise: #2dd4bf;
+    --pq-turquoise-deep: #0f766e;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--pq-forest-deep);
+    color: var(--pq-cream);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-epic {
+  font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin fantasy scrollbar */
+.pq-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.pq-scroll::-webkit-scrollbar-track {
+  background: rgba(13, 36, 28, 0.5);
+  border-radius: 9999px;
+}
+
+.pq-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4a843, #8b651d);
+  border-radius: 9999px;
+}
+
+/* Carved wood and antique gold Unity-ready panel styles */
+.pq-wood-panel {
+  background: linear-gradient(180deg, #3a261a 0%, #261810 100%);
+  border: 2px solid #8b651d;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 211, 122, 0.28),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.55),
+    0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.pq-forest-panel {
+  background: linear-gradient(180deg, rgba(21, 56, 43, 0.94) 0%, rgba(11, 31, 24, 0.97) 100%);
+  border: 1.5px solid rgba(212, 168, 67, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(45, 212, 191, 0.14),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.5),
+    0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.pq-parchment {
+  background: linear-gradient(180deg, #f7eed9 0%, #ead8b5 100%);
+  color: #2b1d14;
+  border: 2px solid #b88b32;
+  box-shadow:
+    inset 0 2px 6px rgba(139, 101, 29, 0.18),
+    0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.pq-gold-button {
+  background: linear-gradient(180deg, #f8da84 0%, #d4a843 48%, #9b701e 100%);
+  color: #23150a;
+  border: 2px solid #fce7a8;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 2px rgba(92, 56, 9, 0.5),
+    0 6px 18px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(212, 168, 67, 0.28);
+}
+
+.pq-gold-button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.pq-gold-button:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+}
+
+.pq-emerald-button {
+  background: linear-gradient(180deg, #276950 0%, #154030 55%, #0c261c 100%);
+  color: #fdf7e7;
+  border: 1.5px solid #d4a843;
+  box-shadow:
+    inset 0 1px 0 rgba(45, 212, 191, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.pq-emerald-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+@keyframes pq-breathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.012);
+  }
+}
+
+@keyframes pq-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pq-cloud-drift {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes pq-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  40%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.animate-pq-breathe {
+  animation: pq-breathe 4.4s ease-in-out infinite;
+}
+
+.animate-pq-float {
+  animation: pq-float-slow 3.6s ease-in-out infinite;
+}
+
+.animate-pq-cloud {
+  animation: pq-cloud-drift 22s ease-in-out infinite;
+}
+
+.animate-pq-sheen {
+  animation: pq-sheen 4.5s ease-in-out infinite;
+}
+
+@keyframes pq-screen-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pq-screen-enter {
+  animation: pq-screen-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pq-breathe,
+  .animate-pq-float,
+  .animate-pq-cloud,
+  .animate-pq-sheen,
+  .animate-pq-screen-enter {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "PIXEL QUEST",
+  "description": "Premium 2D fantasy adventure & treasure hunting mobile game UI prototype.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
